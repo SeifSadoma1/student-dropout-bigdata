@@ -1,0 +1,165 @@
+2026-12-13 18:33:45,214 | spark_etl | bronze studentInfo          rows=32593 dups=0 nulls={'imd_band': 1111}
+2026-12-13 18:33:46,505 | spark_etl | bronze studentRegistration  rows=32593 dups=0 nulls={'date_registration': 45, 'date_unregistration': 22521}
+2026-12-13 18:34:07,171 | spark_etl | bronze studentVle           rows=10655280 dups=787170 nulls={}
+2026-12-13 18:34:08,015 | spark_etl | bronze vle                  rows=6364 dups=0 nulls={'week_from': 5243, 'week_to': 5243}
+2026-12-13 18:34:08,624 | spark_etl | bronze assessments          rows=206 dups=0 nulls={'date': 11}
+2026-12-13 18:34:09,977 | spark_etl | bronze studentAssessment    rows=173912 dups=0 nulls={'score': 173}
+2026-12-13 18:34:10,495 | spark_etl | bronze courses              rows=22 dups=0 nulls={}
+2026-12-13 18:34:23,569 | spark_etl | silver done: {'studentInfo': 32593, 'studentRegistration': 32593, 'studentVle': {'before': 10655280, 'after': 8459320}, 'studentAssessment': 173912}
+2026-12-13 18:34:32,564 | spark_etl | gold day 60: 26361 student-course rows -> /home/claude/dropout/data/gold/features_day60
+2026-12-13 18:34:32,856 | spark_etl | ETL finished in 54.3s (peak 7.72 GB)
+2026-12-13 18:35:50,075 | eda | EDA done: {'gold_rows': 26361, 'gold_dropout_rate': 0.14915974356056294, 'correlation_with_dropout': {'mean_score': -0.2, 'submission_rate': -0.158, 'active_days': -0.084, 'clicks_total': -0.074, 'assessments_submitted': -0.05, 'distinct_materials': -0.044, 'studied_credits': 0.081, 'days_since_last_activity': 0.086}}
+2026-12-13 18:37:04,809 | eda | EDA done: {'gold_rows': 26361, 'gold_dropout_rate': 0.14915974356056294, 'correlation_with_dropout': {'mean_score': -0.2, 'submission_rate': -0.158, 'active_days': -0.084, 'clicks_total': -0.074, 'assessments_submitted': -0.05, 'distinct_materials': -0.044, 'studied_credits': 0.081, 'days_since_last_activity': 0.086}}
+2026-12-13 18:37:06,449 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.13674385841331338}, 'valid': {'rows': 6186, 'dropout_rate': 0.16084707403815066}, 'test': {'rows': 8818, 'dropout_rate': 0.15695168972556134}}
+2026-12-13 18:37:07,229 | train | Baseline: LR, registration data        F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.2s
+2026-12-13 18:37:08,792 | train | Proposed: XGBoost, + Spark behaviour   F1=0.339 recall=0.546 precision=0.246 AUC=0.668 thr=0.16 fit=1.1s
+2026-12-13 18:37:09,399 | train | Ablation: LR, + Spark behaviour        F1=0.345 recall=0.526 precision=0.256 AUC=0.674 thr=0.19 fit=0.1s
+2026-12-13 18:37:10,398 | train | Ablation: XGBoost, registration data   F1=0.269 recall=0.665 precision=0.169 AUC=0.553 thr=0.09 fit=0.4s
+2026-12-13 18:37:18,672 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.13674385841331338}, 'valid': {'rows': 6186, 'dropout_rate': 0.16084707403815066}, 'test': {'rows': 8818, 'dropout_rate': 0.15695168972556134}}
+2026-12-13 18:37:19,302 | train | Baseline: LR, registration data        F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.1s
+2026-12-13 18:37:20,494 | train | Proposed: XGBoost, + Spark behaviour   F1=0.339 recall=0.546 precision=0.246 AUC=0.668 thr=0.16 fit=0.7s
+2026-12-13 18:37:21,071 | train | Ablation: LR, + Spark behaviour        F1=0.345 recall=0.526 precision=0.256 AUC=0.674 thr=0.19 fit=0.1s
+2026-12-13 18:37:21,842 | train | Ablation: XGBoost, registration data   F1=0.269 recall=0.665 precision=0.169 AUC=0.553 thr=0.09 fit=0.3s
+2026-12-13 18:37:37,482 | train | behavlr                                F1=0.345 recall=0.526 precision=0.256 AUC=0.674 thr=0.19 fit=0.1s
+2026-12-13 18:37:38,668 | train | behavxgb                               F1=0.339 recall=0.546 precision=0.246 AUC=0.668 thr=0.16 fit=0.8s
+2026-12-13 18:37:39,237 | train | behav+pctlr                            F1=0.368 recall=0.657 precision=0.255 AUC=0.691 thr=0.13 fit=0.1s
+2026-12-13 18:37:40,995 | train | behav+pctxgb                           F1=0.360 recall=0.561 precision=0.265 AUC=0.690 thr=0.13 fit=1.3s
+2026-12-13 18:37:42,370 | train | atrisk xgb                             F1=0.670 recall=0.808 precision=0.573 AUC=0.811 thr=0.29 fit=0.8s
+2026-12-13 18:37:42,991 | train | atrisk lr base                         F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.1s
+2026-12-13 18:38:15,987 | spark_etl | bronze studentInfo          rows=32593 dups=0 nulls={'imd_band': 1111}
+2026-12-13 18:38:17,215 | spark_etl | bronze studentRegistration  rows=32593 dups=0 nulls={'date_registration': 45, 'date_unregistration': 22521}
+2026-12-13 18:38:39,593 | spark_etl | bronze studentVle           rows=10655280 dups=787170 nulls={}
+2026-12-13 18:38:40,388 | spark_etl | bronze vle                  rows=6364 dups=0 nulls={'week_from': 5243, 'week_to': 5243}
+2026-12-13 18:38:41,143 | spark_etl | bronze assessments          rows=206 dups=0 nulls={'date': 11}
+2026-12-13 18:38:42,447 | spark_etl | bronze studentAssessment    rows=173912 dups=0 nulls={'score': 173}
+2026-12-13 18:38:43,091 | spark_etl | bronze courses              rows=22 dups=0 nulls={}
+2026-12-13 18:38:58,049 | spark_etl | silver done: {'studentInfo': 32593, 'studentRegistration': 32593, 'studentVle': {'before': 10655280, 'after': 8459320}, 'studentAssessment': 173912}
+2026-12-13 18:39:09,884 | spark_etl | gold day 60: 26361 student-course rows -> /home/claude/dropout/data/gold/features_day60
+2026-12-13 18:39:10,207 | spark_etl | ETL finished in 60.2s (peak 3.61 GB)
+2026-12-13 18:39:12,877 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.42150215725983975}, 'valid': {'rows': 6186, 'dropout_rate': 0.4571613320400905}, 'test': {'rows': 8818, 'dropout_rate': 0.38115218870492173}}
+2026-12-13 18:39:13,441 | train | Baseline: LR, registration data        F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.1s
+2026-12-13 18:39:14,823 | train | Proposed: XGBoost, + Spark behaviour   F1=0.664 recall=0.835 precision=0.551 AUC=0.804 thr=0.27 fit=0.9s
+2026-12-13 18:39:15,441 | train | Ablation: LR, + Spark behaviour        F1=0.664 recall=0.806 precision=0.564 AUC=0.806 thr=0.32 fit=0.2s
+2026-12-13 18:39:16,423 | train | Ablation: XGBoost, registration data   F1=0.555 recall=0.972 precision=0.389 AUC=0.626 thr=0.17 fit=0.5s
+2026-12-13 18:39:17,014 | train | Withdrawal only: LR, registration      F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.1s
+2026-12-13 18:39:18,381 | train | Withdrawal only: XGBoost, + behaviour  F1=0.359 recall=0.569 precision=0.263 AUC=0.690 thr=0.14 fit=0.9s
+2026-12-13 18:39:29,245 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.42150215725983975}, 'valid': {'rows': 6186, 'dropout_rate': 0.4571613320400905}, 'test': {'rows': 8818, 'dropout_rate': 0.38115218870492173}}
+2026-12-13 18:39:29,797 | train | Baseline: LR, registration data        F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.1s
+2026-12-13 18:39:31,178 | train | Proposed: XGBoost, + Spark behaviour   F1=0.664 recall=0.835 precision=0.551 AUC=0.804 thr=0.27 fit=0.9s
+2026-12-13 18:39:31,765 | train | Ablation: LR, + Spark behaviour        F1=0.664 recall=0.806 precision=0.564 AUC=0.806 thr=0.32 fit=0.2s
+2026-12-13 18:39:32,564 | train | Ablation: XGBoost, registration data   F1=0.555 recall=0.972 precision=0.389 AUC=0.626 thr=0.17 fit=0.4s
+2026-12-13 18:39:33,157 | train | Withdrawal only: LR, registration      F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.1s
+2026-12-13 18:39:34,530 | train | Withdrawal only: XGBoost, + behaviour  F1=0.359 recall=0.569 precision=0.263 AUC=0.690 thr=0.14 fit=0.8s
+2026-12-13 18:39:43,734 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.42150215725983975}, 'valid': {'rows': 6186, 'dropout_rate': 0.4571613320400905}, 'test': {'rows': 8818, 'dropout_rate': 0.38115218870492173}}
+2026-12-13 18:39:44,301 | train | Baseline: LR, registration data        F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.1s
+2026-12-13 18:39:45,678 | train | Proposed: XGBoost, + Spark behaviour   F1=0.664 recall=0.835 precision=0.551 AUC=0.804 thr=0.27 fit=0.9s
+2026-12-13 18:39:46,450 | train | Ablation: LR, + Spark behaviour        F1=0.664 recall=0.806 precision=0.564 AUC=0.806 thr=0.32 fit=0.2s
+2026-12-13 18:39:47,229 | train | Ablation: XGBoost, registration data   F1=0.555 recall=0.972 precision=0.389 AUC=0.626 thr=0.17 fit=0.3s
+2026-12-13 18:39:47,860 | train | Withdrawal only: LR, registration      F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.1s
+2026-12-13 18:39:49,247 | train | Withdrawal only: XGBoost, + behaviour  F1=0.359 recall=0.569 precision=0.263 AUC=0.690 thr=0.14 fit=0.9s
+2026-12-13 18:39:59,341 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.42150215725983975}, 'valid': {'rows': 6186, 'dropout_rate': 0.4571613320400905}, 'test': {'rows': 8818, 'dropout_rate': 0.38115218870492173}}
+2026-12-13 18:39:59,896 | train | Baseline: LR, registration data        F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.1s
+2026-12-13 18:40:01,057 | train | Proposed: XGBoost, + Spark behaviour   F1=0.664 recall=0.835 precision=0.551 AUC=0.804 thr=0.27 fit=0.8s
+2026-12-13 18:40:01,601 | train | Ablation: LR, + Spark behaviour        F1=0.664 recall=0.806 precision=0.564 AUC=0.806 thr=0.32 fit=0.2s
+2026-12-13 18:40:02,353 | train | Ablation: XGBoost, registration data   F1=0.555 recall=0.972 precision=0.389 AUC=0.626 thr=0.17 fit=0.3s
+2026-12-13 18:40:02,948 | train | Withdrawal only: LR, registration      F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.1s
+2026-12-13 18:40:04,112 | train | Withdrawal only: XGBoost, + behaviour  F1=0.359 recall=0.569 precision=0.263 AUC=0.690 thr=0.14 fit=0.8s
+2026-12-13 18:40:08,851 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.42150215725983975}, 'valid': {'rows': 6186, 'dropout_rate': 0.4571613320400905}, 'test': {'rows': 8818, 'dropout_rate': 0.38115218870492173}}
+2026-12-13 18:40:09,397 | train | Baseline: LR, registration data        F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.1s
+2026-12-13 18:40:10,784 | train | Proposed: XGBoost, + Spark behaviour   F1=0.664 recall=0.835 precision=0.551 AUC=0.804 thr=0.27 fit=0.9s
+2026-12-13 18:40:11,378 | train | Ablation: LR, + Spark behaviour        F1=0.664 recall=0.806 precision=0.564 AUC=0.806 thr=0.32 fit=0.2s
+2026-12-13 18:40:12,140 | train | Ablation: XGBoost, registration data   F1=0.555 recall=0.972 precision=0.389 AUC=0.626 thr=0.17 fit=0.3s
+2026-12-13 18:40:12,756 | train | Withdrawal only: LR, registration      F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.1s
+2026-12-13 18:40:14,151 | train | Withdrawal only: XGBoost, + behaviour  F1=0.359 recall=0.569 precision=0.263 AUC=0.690 thr=0.14 fit=0.8s
+2026-12-13 18:40:23,364 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.42150215725983975}, 'valid': {'rows': 6186, 'dropout_rate': 0.4571613320400905}, 'test': {'rows': 8818, 'dropout_rate': 0.38115218870492173}}
+2026-12-13 18:40:23,937 | train | Baseline: LR, registration data        F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.2s
+2026-12-13 18:40:25,332 | train | Proposed: XGBoost, + Spark behaviour   F1=0.664 recall=0.835 precision=0.551 AUC=0.804 thr=0.27 fit=0.9s
+2026-12-13 18:40:26,122 | train | Ablation: LR, + Spark behaviour        F1=0.664 recall=0.806 precision=0.564 AUC=0.806 thr=0.32 fit=0.2s
+2026-12-13 18:40:26,974 | train | Ablation: XGBoost, registration data   F1=0.555 recall=0.972 precision=0.389 AUC=0.626 thr=0.17 fit=0.4s
+2026-12-13 18:40:27,554 | train | Withdrawal only: LR, registration      F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.0s
+2026-12-13 18:40:28,963 | train | Withdrawal only: XGBoost, + behaviour  F1=0.359 recall=0.569 precision=0.263 AUC=0.690 thr=0.14 fit=0.8s
+2026-12-13 18:40:37,937 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.42150215725983975}, 'valid': {'rows': 6186, 'dropout_rate': 0.4571613320400905}, 'test': {'rows': 8818, 'dropout_rate': 0.38115218870492173}}
+2026-12-13 18:40:38,512 | train | Baseline: LR, registration data        F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.1s
+2026-12-13 18:40:39,912 | train | Proposed: XGBoost, + Spark behaviour   F1=0.664 recall=0.835 precision=0.551 AUC=0.804 thr=0.27 fit=0.9s
+2026-12-13 18:40:40,474 | train | Ablation: LR, + Spark behaviour        F1=0.664 recall=0.806 precision=0.564 AUC=0.806 thr=0.32 fit=0.2s
+2026-12-13 18:40:41,245 | train | Ablation: XGBoost, registration data   F1=0.555 recall=0.972 precision=0.389 AUC=0.626 thr=0.17 fit=0.3s
+2026-12-13 18:40:41,955 | train | Withdrawal only: LR, registration      F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.1s
+2026-12-13 18:40:43,344 | train | Withdrawal only: XGBoost, + behaviour  F1=0.359 recall=0.569 precision=0.263 AUC=0.690 thr=0.14 fit=0.9s
+2026-12-13 18:40:49,537 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.42150215725983975}, 'valid': {'rows': 6186, 'dropout_rate': 0.4571613320400905}, 'test': {'rows': 8818, 'dropout_rate': 0.38115218870492173}}
+2026-12-13 18:40:50,122 | train | Baseline: LR, registration data        F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.1s
+2026-12-13 18:40:51,599 | train | Proposed: XGBoost, + Spark behaviour   F1=0.664 recall=0.835 precision=0.551 AUC=0.804 thr=0.27 fit=0.9s
+2026-12-13 18:40:52,408 | train | Ablation: LR, + Spark behaviour        F1=0.664 recall=0.806 precision=0.564 AUC=0.806 thr=0.32 fit=0.2s
+2026-12-13 18:40:53,177 | train | Ablation: XGBoost, registration data   F1=0.555 recall=0.972 precision=0.389 AUC=0.626 thr=0.17 fit=0.3s
+2026-12-13 18:40:53,790 | train | Withdrawal only: LR, registration      F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.1s
+2026-12-13 18:40:55,173 | train | Withdrawal only: XGBoost, + behaviour  F1=0.359 recall=0.569 precision=0.263 AUC=0.690 thr=0.14 fit=1.0s
+2026-12-13 18:41:04,215 | train | cutoff day 60, splits: {'train': {'rows': 11357, 'dropout_rate': 0.42150215725983975}, 'valid': {'rows': 6186, 'dropout_rate': 0.4571613320400905}, 'test': {'rows': 8818, 'dropout_rate': 0.38115218870492173}}
+2026-12-13 18:41:04,762 | train | Baseline: LR, registration data        F1=0.562 recall=0.867 precision=0.416 AUC=0.630 thr=0.28 fit=0.1s
+2026-12-13 18:41:06,130 | train | Proposed: XGBoost, + Spark behaviour   F1=0.664 recall=0.835 precision=0.551 AUC=0.804 thr=0.27 fit=0.9s
+2026-12-13 18:41:06,673 | train | Ablation: LR, + Spark behaviour        F1=0.664 recall=0.806 precision=0.564 AUC=0.806 thr=0.32 fit=0.1s
+2026-12-13 18:41:07,448 | train | Ablation: XGBoost, registration data   F1=0.555 recall=0.972 precision=0.389 AUC=0.626 thr=0.17 fit=0.3s
+2026-12-13 18:41:08,045 | train | Withdrawal only: LR, registration      F1=0.284 recall=0.699 precision=0.178 AUC=0.575 thr=0.10 fit=0.1s
+2026-12-13 18:41:09,216 | train | Withdrawal only: XGBoost, + behaviour  F1=0.359 recall=0.569 precision=0.263 AUC=0.690 thr=0.14 fit=0.8s
+2026-12-13 18:41:10,389 | train | fairness: mitigated imd_band, EOD 0.406 -> 0.209, F1 0.664 -> 0.641
+2026-12-13 18:41:13,862 | train | saved metrics, models, predictions and figures
+2026-12-13 18:42:30,130 | scalability | pandas w=1 frac=0.25 job=2.8s startup=0.0s mem=1.13GB
+2026-12-13 18:42:58,527 | spark_etl | gold day 30: 27466 student-course rows -> /home/claude/dropout/data/gold/features_day30
+2026-12-13 18:42:58,858 | spark_etl | ETL finished in 15.9s (peak 1.92 GB)
+2026-12-13 18:43:01,243 | train | cutoff day 30, splits: {'train': {'rows': 11766, 'dropout_rate': 0.44161142274349824}, 'valid': {'rows': 6497, 'dropout_rate': 0.48314606741573035}, 'test': {'rows': 9203, 'dropout_rate': 0.4070411822231881}}
+2026-12-13 18:43:01,812 | train | Baseline: LR, registration data        F1=0.584 recall=0.950 precision=0.422 AUC=0.626 thr=0.24 fit=0.1s
+2026-12-13 18:43:03,212 | train | Proposed: XGBoost, + Spark behaviour   F1=0.648 recall=0.834 precision=0.530 AUC=0.747 thr=0.31 fit=0.9s
+2026-12-13 18:43:03,771 | train | Ablation: LR, + Spark behaviour        F1=0.630 recall=0.651 precision=0.611 AUC=0.718 thr=0.39 fit=0.2s
+2026-12-13 18:43:04,574 | train | Ablation: XGBoost, registration data   F1=0.581 recall=0.959 precision=0.416 AUC=0.625 thr=0.20 fit=0.4s
+2026-12-13 18:43:05,186 | train | Withdrawal only: LR, registration      F1=0.319 recall=0.676 precision=0.208 AUC=0.570 thr=0.12 fit=0.1s
+2026-12-13 18:43:06,574 | train | Withdrawal only: XGBoost, + behaviour  F1=0.397 recall=0.553 precision=0.309 AUC=0.668 thr=0.17 fit=0.8s
+2026-12-13 18:43:30,085 | spark_etl | gold day 90: 25562 student-course rows -> /home/claude/dropout/data/gold/features_day90
+2026-12-13 18:43:30,298 | spark_etl | ETL finished in 19.1s (peak 2.34 GB)
+2026-12-13 18:43:32,401 | train | cutoff day 90, splits: {'train': {'rows': 11055, 'dropout_rate': 0.4056987788331072}, 'valid': {'rows': 5974, 'dropout_rate': 0.43789755607633074}, 'test': {'rows': 8533, 'dropout_rate': 0.3604828313606}}
+2026-12-13 18:43:33,009 | train | Baseline: LR, registration data        F1=0.542 recall=0.863 precision=0.395 AUC=0.631 thr=0.27 fit=0.1s
+2026-12-13 18:43:34,390 | train | Proposed: XGBoost, + Spark behaviour   F1=0.675 recall=0.762 precision=0.606 AUC=0.832 thr=0.35 fit=0.9s
+2026-12-13 18:43:34,941 | train | Ablation: LR, + Spark behaviour        F1=0.684 recall=0.715 precision=0.656 AUC=0.834 thr=0.45 fit=0.1s
+2026-12-13 18:43:35,709 | train | Ablation: XGBoost, registration data   F1=0.536 recall=0.955 precision=0.372 AUC=0.630 thr=0.18 fit=0.3s
+2026-12-13 18:43:36,288 | train | Withdrawal only: LR, registration      F1=0.242 recall=0.547 precision=0.155 AUC=0.577 thr=0.10 fit=0.0s
+2026-12-13 18:43:37,459 | train | Withdrawal only: XGBoost, + behaviour  F1=0.315 recall=0.605 precision=0.213 AUC=0.685 thr=0.10 fit=0.8s
+2026-12-13 18:44:01,619 | spark_etl | gold day 120: 24777 student-course rows -> /home/claude/dropout/data/gold/features_day120
+2026-12-13 18:44:01,664 | spark_etl | ETL finished in 20.1s (peak 2.32 GB)
+2026-12-13 18:44:04,338 | train | cutoff day 120, splits: {'train': {'rows': 10720, 'dropout_rate': 0.3871268656716418}, 'valid': {'rows': 5797, 'dropout_rate': 0.42073486286010003}, 'test': {'rows': 8260, 'dropout_rate': 0.33934624697336563}}
+2026-12-13 18:44:04,945 | train | Baseline: LR, registration data        F1=0.524 recall=0.873 precision=0.374 AUC=0.636 thr=0.25 fit=0.1s
+2026-12-13 18:44:06,119 | train | Proposed: XGBoost, + Spark behaviour   F1=0.701 recall=0.736 precision=0.669 AUC=0.862 thr=0.40 fit=0.8s
+2026-12-13 18:44:06,704 | train | Ablation: LR, + Spark behaviour        F1=0.702 recall=0.731 precision=0.675 AUC=0.864 thr=0.39 fit=0.1s
+2026-12-13 18:44:07,499 | train | Ablation: XGBoost, registration data   F1=0.518 recall=0.933 precision=0.359 AUC=0.635 thr=0.19 fit=0.3s
+2026-12-13 18:44:08,148 | train | Withdrawal only: LR, registration      F1=0.195 recall=0.485 precision=0.122 AUC=0.574 thr=0.08 fit=0.0s
+2026-12-13 18:44:09,797 | train | Withdrawal only: XGBoost, + behaviour  F1=0.287 recall=0.452 precision=0.211 AUC=0.719 thr=0.10 fit=1.1s
+2026-12-13 18:44:18,165 | scalability | pandas w=1 frac=0.25 job=3.0s startup=0.0s mem=1.30GB
+2026-12-13 18:44:21,086 | scalability | pandas w=1 frac=0.25 job=2.7s startup=0.0s mem=1.27GB
+2026-12-13 18:44:35,038 | scalability | spark w=1 frac=0.25 job=11.0s startup=2.3s mem=1.06GB
+2026-12-13 18:44:49,966 | scalability | spark w=1 frac=0.25 job=11.5s startup=2.8s mem=1.04GB
+2026-12-13 18:45:04,362 | scalability | spark w=2 frac=0.25 job=11.5s startup=2.3s mem=1.23GB
+2026-12-13 18:45:19,553 | scalability | spark w=2 frac=0.25 job=11.5s startup=3.0s mem=1.25GB
+2026-12-13 18:45:36,114 | scalability | spark w=4 frac=0.25 job=13.0s startup=3.0s mem=1.43GB
+2026-12-13 18:45:51,290 | scalability | spark w=4 frac=0.25 job=12.0s startup=2.5s mem=1.35GB
+2026-12-13 18:45:56,533 | scalability | pandas w=1 frac=0.50 job=4.9s startup=0.0s mem=1.58GB
+2026-12-13 18:46:01,660 | scalability | pandas w=1 frac=0.50 job=4.9s startup=0.0s mem=1.64GB
+2026-12-13 18:46:18,025 | scalability | spark w=1 frac=0.50 job=13.1s startup=2.7s mem=1.21GB
+2026-12-13 18:46:36,762 | scalability | spark w=1 frac=0.50 job=15.0s startup=3.2s mem=1.26GB
+2026-12-13 18:46:53,126 | scalability | spark w=2 frac=0.50 job=13.0s startup=2.7s mem=1.63GB
+2026-12-13 18:47:10,508 | scalability | spark w=2 frac=0.50 job=14.0s startup=2.7s mem=1.36GB
+2026-12-13 18:47:27,689 | scalability | spark w=4 frac=0.50 job=14.0s startup=2.6s mem=1.77GB
+2026-12-13 18:47:43,477 | scalability | spark w=4 frac=0.50 job=12.5s startup=2.7s mem=1.76GB
+2026-12-13 18:47:51,824 | scalability | pandas w=1 frac=1.00 job=8.1s startup=0.0s mem=2.49GB
+2026-12-13 18:48:01,126 | scalability | pandas w=1 frac=1.00 job=9.0s startup=0.0s mem=2.51GB
+2026-12-13 18:48:24,149 | scalability | spark w=1 frac=1.00 job=20.0s startup=2.3s mem=1.99GB
+2026-12-13 18:48:49,156 | scalability | spark w=1 frac=1.00 job=21.0s startup=3.4s mem=1.87GB
+2026-12-13 18:49:08,939 | scalability | spark w=2 frac=1.00 job=16.5s startup=2.5s mem=2.44GB
+2026-12-13 18:49:28,536 | scalability | spark w=2 frac=1.00 job=16.5s startup=2.5s mem=2.38GB
+2026-12-13 18:49:49,364 | scalability | spark w=4 frac=1.00 job=18.0s startup=2.2s mem=2.64GB
+2026-12-13 18:50:12,801 | scalability | spark w=4 frac=1.00 job=19.9s startup=2.8s mem=2.73GB
+2026-12-13 18:50:30,321 | scalability | pandas w=1 frac=2.00 job=17.2s startup=0.0s mem=4.18GB
+2026-12-13 18:50:48,620 | scalability | pandas w=1 frac=2.00 job=18.1s startup=0.0s mem=4.99GB
+2026-12-13 18:51:23,712 | scalability | spark w=1 frac=2.00 job=32.0s startup=2.4s mem=2.81GB
+2026-12-13 18:52:01,518 | scalability | spark w=1 frac=2.00 job=34.6s startup=2.6s mem=2.83GB
+2026-12-13 18:52:27,212 | scalability | spark w=2 frac=2.00 job=22.5s startup=2.6s mem=3.78GB
+2026-12-13 18:52:54,510 | scalability | spark w=2 frac=2.00 job=24.6s startup=2.1s mem=3.61GB
+2026-12-13 18:53:25,400 | scalability | spark w=4 frac=2.00 job=27.6s startup=2.7s mem=4.23GB
+2026-12-13 18:53:57,772 | scalability | spark w=4 frac=2.00 job=29.0s startup=2.5s mem=4.27GB
+2026-12-13 18:54:43,985 | scalability | scalability done
+2026-12-13 18:55:02,264 | eda | EDA done: {'gold_rows': 26361, 'gold_dropout_rate': 0.4163726717499336, 'correlation_with_dropout': {'submission_rate': -0.41, 'mean_score': -0.359, 'active_days': -0.327, 'clicks_total': -0.241, 'distinct_materials': -0.226, 'assessments_submitted': -0.195, 'studied_credits': 0.063, 'days_since_last_activity': 0.364}}

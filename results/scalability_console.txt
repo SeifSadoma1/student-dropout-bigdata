@@ -1,0 +1,48 @@
+2026-12-13 18:44:18,165 | scalability | pandas w=1 frac=0.25 job=3.0s startup=0.0s mem=1.30GB
+2026-12-13 18:44:21,086 | scalability | pandas w=1 frac=0.25 job=2.7s startup=0.0s mem=1.27GB
+2026-12-13 18:44:35,038 | scalability | spark w=1 frac=0.25 job=11.0s startup=2.3s mem=1.06GB
+2026-12-13 18:44:49,966 | scalability | spark w=1 frac=0.25 job=11.5s startup=2.8s mem=1.04GB
+2026-12-13 18:45:04,362 | scalability | spark w=2 frac=0.25 job=11.5s startup=2.3s mem=1.23GB
+2026-12-13 18:45:19,553 | scalability | spark w=2 frac=0.25 job=11.5s startup=3.0s mem=1.25GB
+2026-12-13 18:45:36,114 | scalability | spark w=4 frac=0.25 job=13.0s startup=3.0s mem=1.43GB
+2026-12-13 18:45:51,290 | scalability | spark w=4 frac=0.25 job=12.0s startup=2.5s mem=1.35GB
+2026-12-13 18:45:56,533 | scalability | pandas w=1 frac=0.50 job=4.9s startup=0.0s mem=1.58GB
+2026-12-13 18:46:01,660 | scalability | pandas w=1 frac=0.50 job=4.9s startup=0.0s mem=1.64GB
+2026-12-13 18:46:18,025 | scalability | spark w=1 frac=0.50 job=13.1s startup=2.7s mem=1.21GB
+2026-12-13 18:46:36,762 | scalability | spark w=1 frac=0.50 job=15.0s startup=3.2s mem=1.26GB
+2026-12-13 18:46:53,126 | scalability | spark w=2 frac=0.50 job=13.0s startup=2.7s mem=1.63GB
+2026-12-13 18:47:10,508 | scalability | spark w=2 frac=0.50 job=14.0s startup=2.7s mem=1.36GB
+2026-12-13 18:47:27,689 | scalability | spark w=4 frac=0.50 job=14.0s startup=2.6s mem=1.77GB
+2026-12-13 18:47:43,477 | scalability | spark w=4 frac=0.50 job=12.5s startup=2.7s mem=1.76GB
+2026-12-13 18:47:51,824 | scalability | pandas w=1 frac=1.00 job=8.1s startup=0.0s mem=2.49GB
+2026-12-13 18:48:01,126 | scalability | pandas w=1 frac=1.00 job=9.0s startup=0.0s mem=2.51GB
+2026-12-13 18:48:24,149 | scalability | spark w=1 frac=1.00 job=20.0s startup=2.3s mem=1.99GB
+2026-12-13 18:48:49,156 | scalability | spark w=1 frac=1.00 job=21.0s startup=3.4s mem=1.87GB
+2026-12-13 18:49:08,939 | scalability | spark w=2 frac=1.00 job=16.5s startup=2.5s mem=2.44GB
+2026-12-13 18:49:28,536 | scalability | spark w=2 frac=1.00 job=16.5s startup=2.5s mem=2.38GB
+2026-12-13 18:49:49,364 | scalability | spark w=4 frac=1.00 job=18.0s startup=2.2s mem=2.64GB
+2026-12-13 18:50:12,801 | scalability | spark w=4 frac=1.00 job=19.9s startup=2.8s mem=2.73GB
+2026-12-13 18:50:30,321 | scalability | pandas w=1 frac=2.00 job=17.2s startup=0.0s mem=4.18GB
+2026-12-13 18:50:48,620 | scalability | pandas w=1 frac=2.00 job=18.1s startup=0.0s mem=4.99GB
+2026-12-13 18:51:23,712 | scalability | spark w=1 frac=2.00 job=32.0s startup=2.4s mem=2.81GB
+2026-12-13 18:52:01,518 | scalability | spark w=1 frac=2.00 job=34.6s startup=2.6s mem=2.83GB
+2026-12-13 18:52:27,212 | scalability | spark w=2 frac=2.00 job=22.5s startup=2.6s mem=3.78GB
+2026-12-13 18:52:54,510 | scalability | spark w=2 frac=2.00 job=24.6s startup=2.1s mem=3.61GB
+2026-12-13 18:53:25,400 | scalability | spark w=4 frac=2.00 job=27.6s startup=2.7s mem=4.23GB
+2026-12-13 18:53:57,772 | scalability | spark w=4 frac=2.00 job=29.0s startup=2.5s mem=4.27GB
+Traceback (most recent call last):
+  File "/home/claude/dropout/src/scalability.py", line 75, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/dropout/src/scalability.py", line 53, in main
+    failed = df[df.failed][["engine", "workers", "fraction", "error"]].drop_duplicates(["engine", "workers", "fraction"])
+             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/bdvenv/lib/python3.13/site-packages/pandas/core/frame.py", line 4119, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/claude/bdvenv/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/bdvenv/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6264, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['error'] not in index"

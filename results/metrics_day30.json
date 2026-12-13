@@ -1,0 +1,166 @@
+{
+  "cutoff": 30,
+  "target": "at risk = Withdrawn or Fail",
+  "splits": {
+    "train": {
+      "rows": 11766,
+      "dropout_rate": 0.44161142274349824
+    },
+    "valid": {
+      "rows": 6497,
+      "dropout_rate": 0.48314606741573035
+    },
+    "test": {
+      "rows": 9203,
+      "dropout_rate": 0.4070411822231881
+    }
+  },
+  "runs": {
+    "baseline": {
+      "threshold": 0.24,
+      "accuracy": 0.4500706291426709,
+      "precision": 0.42203249140282223,
+      "recall": 0.9500800854244528,
+      "f1": 0.5844486411035389,
+      "roc_auc": 0.6257008514170047,
+      "pr_auc": 0.5291430337066989,
+      "confusion": {
+        "tn": 583,
+        "fp": 4874,
+        "fn": 187,
+        "tp": 3559
+      },
+      "n": 9203,
+      "positives": 3746,
+      "name": "Baseline: LR, registration data",
+      "model": "lr",
+      "features": 10,
+      "fit_seconds": 0.08891792700001133,
+      "predict_seconds": 0.014006847000018752,
+      "fit_peak_memory_gb": 0.0,
+      "valid_f1": 0.6556016597510373
+    },
+    "proposed": {
+      "threshold": 0.30999999999999994,
+      "accuracy": 0.6310985548190807,
+      "precision": 0.529750805221224,
+      "recall": 0.8342231713828083,
+      "f1": 0.6480041472265422,
+      "roc_auc": 0.7469669437149794,
+      "pr_auc": 0.6729468137066535,
+      "confusion": {
+        "tn": 2683,
+        "fp": 2774,
+        "fn": 621,
+        "tp": 3125
+      },
+      "n": 9203,
+      "positives": 3746,
+      "name": "Proposed: XGBoost, + Spark behaviour",
+      "model": "xgb",
+      "features": 44,
+      "fit_seconds": 0.9369262060000665,
+      "predict_seconds": 0.04395180500000606,
+      "fit_peak_memory_gb": 0.019869696,
+      "valid_f1": 0.7138748116696343
+    },
+    "ablation_lr_all": {
+      "threshold": 0.38999999999999996,
+      "accuracy": 0.6890144518091926,
+      "precision": 0.6107769423558898,
+      "recall": 0.6505605979711693,
+      "f1": 0.6300413650465356,
+      "roc_auc": 0.717967371169893,
+      "pr_auc": 0.6226726133628858,
+      "confusion": {
+        "tn": 3904,
+        "fp": 1553,
+        "fn": 1309,
+        "tp": 2437
+      },
+      "n": 9203,
+      "positives": 3746,
+      "name": "Ablation: LR, + Spark behaviour",
+      "model": "lr",
+      "features": 44,
+      "fit_seconds": 0.1752483210000264,
+      "predict_seconds": 0.01905371499992725,
+      "fit_peak_memory_gb": 0.0,
+      "valid_f1": 0.7192279138827024
+    },
+    "ablation_xgb_base": {
+      "threshold": 0.19999999999999996,
+      "accuracy": 0.4359448006084972,
+      "precision": 0.4162707150307104,
+      "recall": 0.9588894821142552,
+      "f1": 0.5805252525252526,
+      "roc_auc": 0.6251832875597509,
+      "pr_auc": 0.524623923100761,
+      "confusion": {
+        "tn": 420,
+        "fp": 5037,
+        "fn": 154,
+        "tp": 3592
+      },
+      "n": 9203,
+      "positives": 3746,
+      "name": "Ablation: XGBoost, registration data",
+      "model": "xgb",
+      "features": 10,
+      "fit_seconds": 0.3575273859999015,
+      "predict_seconds": 0.03603993900003388,
+      "fit_peak_memory_gb": 0.0,
+      "valid_f1": 0.6531623747441009
+    }
+  },
+  "withdrawal_only": {
+    "baseline": {
+      "threshold": 0.12,
+      "accuracy": 0.4438769966315332,
+      "precision": 0.20832607559658595,
+      "recall": 0.676088185415489,
+      "f1": 0.318508655126498,
+      "roc_auc": 0.5697026237142745,
+      "pr_auc": 0.26009410714396297,
+      "confusion": {
+        "tn": 2889,
+        "fp": 4545,
+        "fn": 573,
+        "tp": 1196
+      },
+      "n": 9203,
+      "positives": 1769,
+      "name": "Withdrawal only: LR, registration",
+      "model": "lr",
+      "features": 10,
+      "fit_seconds": 0.05834600600007889,
+      "predict_seconds": 0.01269849699997394,
+      "fit_peak_memory_gb": 0.0,
+      "valid_f1": 0.3575418994413408
+    },
+    "proposed": {
+      "threshold": 0.16999999999999998,
+      "accuracy": 0.676735847006411,
+      "precision": 0.3092979127134725,
+      "recall": 0.5528547201808932,
+      "f1": 0.3966741026161022,
+      "roc_auc": 0.6684666025790476,
+      "pr_auc": 0.3223495722963621,
+      "confusion": {
+        "tn": 5250,
+        "fp": 2184,
+        "fn": 791,
+        "tp": 978
+      },
+      "n": 9203,
+      "positives": 1769,
+      "name": "Withdrawal only: XGBoost, + behaviour",
+      "model": "xgb",
+      "features": 44,
+      "fit_seconds": 0.8069247349999387,
+      "predict_seconds": 0.04558706699992854,
+      "fit_peak_memory_gb": 0.000237568,
+      "valid_f1": 0.42303306727480045
+    }
+  }
+}

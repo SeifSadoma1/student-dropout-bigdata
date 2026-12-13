@@ -1,0 +1,6 @@
+# Minimal set for the dashboard only (used by Streamlit Community Cloud)
+pandas>=2.2,<3
+pyarrow>=14
+plotly>=5.20
+streamlit>=1.35
+matplotlib>=3.8

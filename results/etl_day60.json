@@ -1,0 +1,93 @@
+{
+  "workers": 2,
+  "cutoff": 60,
+  "environment": {
+    "timestamp_utc": "2026-12-13T16:38:09+00:00",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu_count": 2,
+    "ram_gb": 8.4,
+    "libraries": {
+      "pyspark": "3.5.3",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "sklearn": "1.10.0",
+      "xgboost": "3.4.1",
+      "shap": "0.54.1",
+      "fairlearn": "0.15.0",
+      "streamlit": "1.68.0",
+      "plotly": "7.2.0"
+    }
+  },
+  "bronze_report": {
+    "studentInfo": {
+      "rows": 32593,
+      "columns": 12,
+      "exact_duplicates": 0,
+      "nulls": {
+        "imd_band": 1111
+      }
+    },
+    "studentRegistration": {
+      "rows": 32593,
+      "columns": 5,
+      "exact_duplicates": 0,
+      "nulls": {
+        "date_registration": 45,
+        "date_unregistration": 22521
+      }
+    },
+    "studentVle": {
+      "rows": 10655280,
+      "columns": 6,
+      "exact_duplicates": 787170,
+      "nulls": {}
+    },
+    "vle": {
+      "rows": 6364,
+      "columns": 6,
+      "exact_duplicates": 0,
+      "nulls": {
+        "week_from": 5243,
+        "week_to": 5243
+      }
+    },
+    "assessments": {
+      "rows": 206,
+      "columns": 6,
+      "exact_duplicates": 0,
+      "nulls": {
+        "date": 11
+      }
+    },
+    "studentAssessment": {
+      "rows": 173912,
+      "columns": 5,
+      "exact_duplicates": 0,
+      "nulls": {
+        "score": 173
+      }
+    },
+    "courses": {
+      "rows": 22,
+      "columns": 3,
+      "exact_duplicates": 0,
+      "nulls": {}
+    }
+  },
+  "bronze_seconds": 33.281775683000035,
+  "silver_rows": {
+    "studentInfo": 32593,
+    "studentRegistration": 32593,
+    "studentVle": {
+      "before": 10655280,
+      "after": 8459320
+    },
+    "studentAssessment": 173912
+  },
+  "silver_seconds": 14.93815170800002,
+  "gold_rows": 26361,
+  "gold_seconds": 11.730005395999967,
+  "total_seconds": 60.19625118800002,
+  "peak_memory_gb": 3.614982144
+}

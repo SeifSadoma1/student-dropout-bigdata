@@ -1,0 +1,162 @@
+{
+  "final_result_counts": {
+    "Pass": 12361,
+    "Distinction": 3024,
+    "Fail": 7052,
+    "Withdrawn": 10156
+  },
+  "withdrawn_rate_by_module": {
+    "AAA": 0.1684,
+    "BBB": 0.3019,
+    "CCC": 0.4454,
+    "DDD": 0.3587,
+    "EEE": 0.2461,
+    "FFF": 0.3096,
+    "GGG": 0.1152
+  },
+  "withdrawn_rate_by_gender": {
+    "F": 0.3048,
+    "M": 0.3172
+  },
+  "withdrawn_rate_by_age_band": {
+    "0-35": 0.3217,
+    "35-55": 0.2885,
+    "55<=": 0.25
+  },
+  "withdrawn_rate_by_disability": {
+    "N": 0.3028,
+    "Y": 0.3935
+  },
+  "withdrawn_rate_by_imd_band": {
+    "0-10%": 0.3718,
+    "10-20%": 0.3544,
+    "20-30%": 0.3615,
+    "30-40%": 0.3094,
+    "40-50%": 0.32,
+    "50-60%": 0.2878,
+    "60-70%": 0.2957,
+    "70-80%": 0.2768,
+    "80-90%": 0.2802,
+    "90-100%": 0.2587,
+    "Unknown": 0.2124
+  },
+  "withdrawn_rate_by_highest_education": {
+    "A Level or Equivalent": 0.2869,
+    "HE Qualification": 0.2712,
+    "Lower Than A Level": 0.3511,
+    "No Formal quals": 0.4294,
+    "Post Graduate Qualification": 0.2364
+  },
+  "gold_summary": {
+    "clicks_total": {
+      "count": "26361",
+      "mean": "582.6388604377679",
+      "stddev": "690.1105832179909",
+      "min": "0",
+      "50%": "365",
+      "max": "11102"
+    },
+    "active_days": {
+      "count": "26361",
+      "mean": "25.65889002693373",
+      "stddev": "17.66594498627374",
+      "min": "0",
+      "50%": "22",
+      "max": "86"
+    },
+    "distinct_materials": {
+      "count": "26361",
+      "mean": "38.55726262281401",
+      "stddev": "27.957621444179466",
+      "min": "0",
+      "50%": "32",
+      "max": "299"
+    },
+    "days_since_last_activity": {
+      "count": "26361",
+      "mean": "7.87564963392891",
+      "stddev": "14.155185834897624",
+      "min": "0",
+      "50%": "2",
+      "max": "84"
+    },
+    "assessments_submitted": {
+      "count": "26361",
+      "mean": "1.7144645499032662",
+      "stddev": "0.9784819671602198",
+      "min": "0",
+      "50%": "2",
+      "max": "4"
+    },
+    "mean_score": {
+      "count": "22379",
+      "mean": "75.37399645500992",
+      "stddev": "17.02821242063562",
+      "min": "0.0",
+      "50%": "79.0",
+      "max": "100.0"
+    },
+    "submission_rate": {
+      "count": "23958",
+      "mean": "0.8720851768372424",
+      "stddev": "0.28431851359457677",
+      "min": "0.0",
+      "50%": "1.0",
+      "max": "1.0"
+    },
+    "studied_credits": {
+      "count": "26361",
+      "mean": "75.75888623345094",
+      "stddev": "37.72567073232875",
+      "min": "30",
+      "50%": "60",
+      "max": "630"
+    }
+  },
+  "gold_mean_by_label": {
+    "clicks_total": {
+      "1": 385.636,
+      "0": 723.185
+    },
+    "active_days": {
+      "1": 18.829,
+      "0": 30.532
+    },
+    "distinct_materials": {
+      "1": 31.063,
+      "0": 43.904
+    },
+    "days_since_last_activity": {
+      "1": 13.973,
+      "0": 3.525
+    },
+    "assessments_submitted": {
+      "1": 1.489,
+      "0": 1.875
+    },
+    "mean_score": {
+      "1": 67.601,
+      "0": 80.171
+    },
+    "submission_rate": {
+      "1": 0.736,
+      "0": 0.971
+    },
+    "studied_credits": {
+      "1": 78.593,
+      "0": 73.737
+    }
+  },
+  "gold_rows": 26361,
+  "gold_dropout_rate": 0.4163726717499336,
+  "correlation_with_dropout": {
+    "submission_rate": -0.41,
+    "mean_score": -0.359,
+    "active_days": -0.327,
+    "clicks_total": -0.241,
+    "distinct_materials": -0.226,
+    "assessments_submitted": -0.195,
+    "studied_credits": 0.063,
+    "days_since_last_activity": 0.364
+  }
+}

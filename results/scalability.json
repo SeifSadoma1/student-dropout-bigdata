@@ -1,0 +1,152 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-13T16:54:43+00:00",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpu_count": 2,
+    "ram_gb": 8.4,
+    "libraries": {
+      "pyspark": "3.5.3",
+      "pandas": "2.3.3",
+      "numpy": "2.5.5",
+      "sklearn": "1.10.0",
+      "xgboost": "3.4.1",
+      "shap": "0.54.1",
+      "fairlearn": "0.15.0",
+      "streamlit": "1.68.0",
+      "plotly": "7.2.0"
+    }
+  },
+  "repeats": 2,
+  "mean": [
+    {
+      "engine": "pandas",
+      "workers": 1,
+      "fraction": 0.25,
+      "job_seconds": 2.8767450310000413,
+      "startup_seconds": 0.0,
+      "peak_memory_gb": 1.2839424
+    },
+    {
+      "engine": "pandas",
+      "workers": 1,
+      "fraction": 0.5,
+      "job_seconds": 4.943471404000036,
+      "startup_seconds": 0.0,
+      "peak_memory_gb": 1.6102543360000001
+    },
+    {
+      "engine": "pandas",
+      "workers": 1,
+      "fraction": 1.0,
+      "job_seconds": 8.544957818,
+      "startup_seconds": 0.0,
+      "peak_memory_gb": 2.498357248
+    },
+    {
+      "engine": "pandas",
+      "workers": 1,
+      "fraction": 2.0,
+      "job_seconds": 17.667230348999965,
+      "startup_seconds": 0.0,
+      "peak_memory_gb": 4.588310528
+    },
+    {
+      "engine": "spark",
+      "workers": 1,
+      "fraction": 0.25,
+      "job_seconds": 11.233316028499985,
+      "startup_seconds": 2.55720420800003,
+      "peak_memory_gb": 1.049798656
+    },
+    {
+      "engine": "spark",
+      "workers": 1,
+      "fraction": 0.5,
+      "job_seconds": 14.01091287850005,
+      "startup_seconds": 2.9691837799999803,
+      "peak_memory_gb": 1.235869696
+    },
+    {
+      "engine": "spark",
+      "workers": 1,
+      "fraction": 1.0,
+      "job_seconds": 20.510694117000185,
+      "startup_seconds": 2.8544156234999036,
+      "peak_memory_gb": 1.926043648
+    },
+    {
+      "engine": "spark",
+      "workers": 1,
+      "fraction": 2.0,
+      "job_seconds": 33.29938733800009,
+      "startup_seconds": 2.492867593499909,
+      "peak_memory_gb": 2.822629376
+    },
+    {
+      "engine": "spark",
+      "workers": 2,
+      "fraction": 0.25,
+      "job_seconds": 11.483144525499938,
+      "startup_seconds": 2.644624254000007,
+      "peak_memory_gb": 1.239808
+    },
+    {
+      "engine": "spark",
+      "workers": 2,
+      "fraction": 0.5,
+      "job_seconds": 13.51233198850008,
+      "startup_seconds": 2.6735427774999607,
+      "peak_memory_gb": 1.49537792
+    },
+    {
+      "engine": "spark",
+      "workers": 2,
+      "fraction": 1.0,
+      "job_seconds": 16.52411076650003,
+      "startup_seconds": 2.5057808525000382,
+      "peak_memory_gb": 2.409816064
+    },
+    {
+      "engine": "spark",
+      "workers": 2,
+      "fraction": 2.0,
+      "job_seconds": 23.512458218000006,
+      "startup_seconds": 2.3413192250000066,
+      "peak_memory_gb": 3.692511232
+    },
+    {
+      "engine": "spark",
+      "workers": 4,
+      "fraction": 0.25,
+      "job_seconds": 12.487940804999994,
+      "startup_seconds": 2.74773406449998,
+      "peak_memory_gb": 1.386213376
+    },
+    {
+      "engine": "spark",
+      "workers": 4,
+      "fraction": 0.5,
+      "job_seconds": 13.2691507319999,
+      "startup_seconds": 2.6394827050000345,
+      "peak_memory_gb": 1.7614131199999998
+    },
+    {
+      "engine": "spark",
+      "workers": 4,
+      "fraction": 1.0,
+      "job_seconds": 18.932550586500042,
+      "startup_seconds": 2.508745754000074,
+      "peak_memory_gb": 2.68494848
+    },
+    {
+      "engine": "spark",
+      "workers": 4,
+      "fraction": 2.0,
+      "job_seconds": 28.29975422799987,
+      "startup_seconds": 2.62312243100007,
+      "peak_memory_gb": 4.249778176
+    }
+  ],
+  "failed": []
+}
