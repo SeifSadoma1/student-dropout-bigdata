@@ -119,7 +119,7 @@ with tabs[2]:
     sid = st.selectbox("Student (highest risk first)", P["id_student"].astype(str) + " · " + P["code_module"], index=0)
     row = P.iloc[list((P["id_student"].astype(str) + " · " + P["code_module"])).index(sid)]
     c = st.columns(5)
-    c[0].metric("Predicted risk", f"{row.risk:.0%}")
+    c[0].metric("Predicted risk", f"{row.risk:.1%}")
     c[1].metric("Clicks by day 60", f"{int(row.clicks_total):,}")
     c[2].metric("Active days", int(row.active_days))
     c[3].metric("Assessments submitted", "–" if pd.isna(row.submission_rate) else f"{row.submission_rate:.0%}")
@@ -160,6 +160,8 @@ with tabs[3]:
 # ------------------------------------------------------------------ at-risk table
 with tabs[4]:
     P = D["pred"].copy()
+    for c in ("mean_score", "submission_rate", "days_since_last_activity"):
+        P[c] = pd.to_numeric(P[c], errors="coerce")
     c = st.columns(3)
     mods = c[0].multiselect("Course module", sorted(P.code_module.unique()), default=sorted(P.code_module.unique()))
     thr = c[1].slider("Show students with risk at least", 0.0, 1.0, float(round(runs["proposed"]["threshold"], 2)), 0.01)
@@ -175,7 +177,7 @@ with tabs[4]:
                  "id_student": "Student", "code_module": "Module", "risk": "Risk", "clicks_total": "Clicks (day 0-60)",
                  "active_days": "Active days", "days_since_last_activity": "Days inactive", "submission_rate": "Submitted",
                  "mean_score": "Mean score", "top_reasons": "Main reasons", "final_result": "Actual result"})
-    st.dataframe(show.style.format({"Risk": "{:.0%}", "Submitted": "{:.0%}", "Mean score": "{:.0f}"}, na_rep="–")
+    st.dataframe(show.style.format({"Risk": "{:.1%}", "Submitted": "{:.0%}", "Mean score": "{:.0f}", "Days inactive": "{:.0f}"}, na_rep="–")
                  .background_gradient(subset=["Risk"], cmap="Oranges"), width="stretch", hide_index=True, height=480)
     st.download_button("Download this list (CSV)", show.to_csv(index=False), "at_risk_students.csv", "text/csv")
 
@@ -197,10 +199,10 @@ scikit-learn / XGBoost → SHAP and Fairlearn → this dashboard.
         sm["Engine"] = sm.apply(lambda r: "pandas (1 core)" if r.engine == "pandas" else f"Spark local[{int(r.workers)}]", axis=1)
         sm["Data size"] = (sm.fraction * 100).astype(int).astype(str) + "%"
         fig = px.line(sm, x="fraction", y="job_seconds", color="Engine", markers=True,
-                      labels={"fraction": "Share of the click log (1.0 = 10.66 M rows)", "job_seconds": "Processing time (s)"},
+                      labels={"fraction": "Share of the click log (100% = 10.66 M rows)", "job_seconds": "Processing time (s)"},
                       title="Scalability: time to clean and aggregate the click log",
                       color_discrete_sequence=[GREY, "#9DB9E0", BLUE, NAVY])
-        fig.update_layout(height=400)
+        fig.update_layout(height=400, xaxis=dict(tickvals=[0.25, 0.5, 1.0, 2.0], tickformat=".0%"))
         st.plotly_chart(fig, width="stretch")
         if D["scal"].get("failed"):
             st.warning("Runs that did not finish: " + "; ".join(f"{f['engine']} at {int(f['fraction'] * 100)}%" for f in D["scal"]["failed"]))
