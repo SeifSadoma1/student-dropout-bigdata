@@ -57,7 +57,7 @@ with tabs[0]:
     fig.update_layout(showlegend=False, height=380)
     left.plotly_chart(fig, width="stretch")
     if D["eda_weekly_clicks.csv"] is not None:
-        w = D["eda_weekly_clicks.csv"]
+        w = D["eda_weekly_clicks.csv"].sort_values(["final_result", "week"])
         fig = px.line(w, x="week", y="clicks_per_student", color="final_result", color_discrete_map=OUTCOME_COLORS,
                       labels={"week": "Course week", "clicks_per_student": "Clicks per student", "final_result": "Final result"},
                       title="Weekly online activity by final result")

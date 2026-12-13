@@ -101,7 +101,7 @@ def main():
     ax.set_title(f"Day-{CUTOFF_DAY} features vs. dropout ({len(gp):,} students)")
     fig.savefig(RESULTS / "fig_eda_correlation.png"); plt.close(fig)
 
-    weekly[weekly.week.between(-4, 38)][["final_result", "week", "clicks_per_student"]].to_csv(RESULTS / "eda_weekly_clicks.csv", index=False)
+    weekly[weekly.week.between(-4, 38)].sort_values(["final_result", "week"])[["final_result", "week", "clicks_per_student"]].to_csv(RESULTS / "eda_weekly_clicks.csv", index=False)
     by_module.to_csv(RESULTS / "eda_by_module.csv", index=False)
     save_json(stats, "eda_stats.json")
     log.info("EDA done: %s", {k: v for k, v in stats.items() if k in ("gold_rows", "gold_dropout_rate", "correlation_with_dropout")})
