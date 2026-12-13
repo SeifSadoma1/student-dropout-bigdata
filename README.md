@@ -2,6 +2,8 @@
 
 Big Data Analytics course project, MSA University. An early-warning system that predicts, **on day 60 of a course**, which students are at risk of not completing it (they will withdraw or fail). It explains each prediction with SHAP and checks that it treats student groups fairly with Fairlearn.
 
+**Live dashboard:** https://student-dropout-msa.streamlit.app
+
 **Dataset:** [Open University Learning Analytics Dataset (OULAD)](https://analyse.kmi.open.ac.uk/open-dataset) (CC BY 4.0). It has 32,593 course registrations and a 10.66 million-row click log, 454 MB of CSV.
 
 ## Pipeline
